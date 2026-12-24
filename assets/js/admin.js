@@ -1,7 +1,7 @@
 (function () {
   var CAT_LABELS = {
     normal: 'সাধারণ মিষ্টি', doi: 'দই', special: 'স্পেশাল মিষ্টি',
-    laddu: 'লাড্ডু', dry: 'শুকনো আইটেম', sondesh: 'সন্দেশ'
+    laddu: 'লাড্ডু', dry: 'শুকনো আইটেম', sondesh: 'সন্দেশ', other: 'নোনতা ও অন্যান্য'
   };
 
   var loginScreen = document.getElementById('loginScreen');

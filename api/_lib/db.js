@@ -1,8 +1,9 @@
 const { sql } = require('@vercel/postgres');
+const PRICE_LIST = require('../../assets/js/price-list.js');
 
 let schemaReady = false;
 // টেবিল বা শুরুর ডাটা বদলালে এই সংখ্যাটা বাড়াতে হবে, নইলে বদলটা চলবে না।
-const SCHEMA_VERSION = '1';
+const SCHEMA_VERSION = '2';
 
 // আগে প্রতিবার ফাংশন চালু হলেই ১৫টার মতো কোয়েরি চলত; এখন সব তৈরি থাকলে একটাতেই কাজ শেষ।
 async function schemaIsCurrent() {
@@ -70,6 +71,7 @@ async function ensureSchema() {
   await sql`ALTER TABLE site_branches ADD COLUMN IF NOT EXISTS close_time TEXT;`;
   await seedDefaultProducts();
   await seedExtraProducts();
+  await applyPriceList();
   await sql`
     INSERT INTO site_settings (key, value) VALUES ('schema_version', ${SCHEMA_VERSION})
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
@@ -111,6 +113,27 @@ async function seedExtraProducts() {
     ON CONFLICT (id) DO NOTHING
   `;
   await sql`INSERT INTO site_settings (key, value) VALUES ('seeded_products_v2', '1') ON CONFLICT (key) DO NOTHING`;
+}
+
+// ০৮/১২/২০২৬-এর মূল্য তালিকা — একবারই বসে। একই নামের মিষ্টি আগে থেকে থাকলে শুধু দাম ও একক বদলায়
+// (ছবি, বিবরণ ঠিক থাকে), না থাকলে নতুন যোগ হয়। পুরো তালিকা এক কোয়েরিতে যায়।
+async function applyPriceList() {
+  const { rows } = await sql`SELECT value FROM site_settings WHERE key = 'price_list_2026_12_08'`;
+  if (rows.length) return;
+  const json = JSON.stringify(PRICE_LIST);
+  await sql`
+    UPDATE products p SET price = x.price, unit = x.unit
+    FROM jsonb_to_recordset(${json}::jsonb) AS x(title text, price numeric, unit text)
+    WHERE replace(p.title, ' ', '') = replace(x.title, ' ', '')
+  `;
+  await sql`
+    INSERT INTO products (id, title, category, price, unit, sort_order)
+    SELECT x.id, x.title, x.category, x.price, x.unit, x.sort_order
+    FROM jsonb_to_recordset(${json}::jsonb) AS x(id text, title text, category text, price numeric, unit text, sort_order integer)
+    WHERE NOT EXISTS (SELECT 1 FROM products p WHERE replace(p.title, ' ', '') = replace(x.title, ' ', ''))
+    ON CONFLICT (id) DO NOTHING
+  `;
+  await sql`INSERT INTO site_settings (key, value) VALUES ('price_list_2026_12_08', '1') ON CONFLICT (key) DO NOTHING`;
 }
 
 module.exports = { sql, ensureSchema };
