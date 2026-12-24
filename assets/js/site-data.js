@@ -1,5 +1,5 @@
 (function () {
-  var DEFAULT_PHONE = '01775525296';
+  var DEFAULT_PHONE = '01339410919';
   var DEFAULT_EMAIL = 'vikrampurmistannabhander1981@gmail.com';
   var DEFAULT_ADDRESS = '১১৯, কলাবাগান, ঢাকা-১২০৫';
 
