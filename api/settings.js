@@ -1,5 +1,6 @@
 const { sql, ensureSchema } = require('./_lib/db');
 const { isAuthed } = require('./_lib/auth');
+const { PUBLIC_CACHE, NO_STORE } = require('./_lib/cache');
 
 const ALLOWED_KEYS = [
   'phone', 'email', 'address',
@@ -12,15 +13,19 @@ const ALLOWED_KEYS = [
 module.exports = async function handler(req, res) {
   await ensureSchema();
 
-  if (req.method === 'GET') {
+  // অ্যাডমিন ?all=1 দিয়ে পড়ে, যাতে CDN-এর পুরোনো কপি ফর্মে বসে আবার সেভ না হয়
+  const wantsAll = req.query && (req.query.all === '1');
+
+  if (req.method === 'GET' && (!wantsAll || isAuthed(req))) {
     const { rows } = await sql`SELECT key, value FROM site_settings`;
     const out = {};
     rows.forEach((r) => { out[r.key] = r.value; });
-    res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=120');
+    res.setHeader('Cache-Control', wantsAll ? NO_STORE : PUBLIC_CACHE);
     res.status(200).json({ settings: out });
     return;
   }
 
+  res.setHeader('Cache-Control', NO_STORE);
   if (!isAuthed(req)) {
     res.status(401).json({ error: 'লগইন প্রয়োজন।' });
     return;

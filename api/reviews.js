@@ -1,5 +1,6 @@
 const { sql, ensureSchema } = require('./_lib/db');
 const { isAuthed } = require('./_lib/auth');
+const { PUBLIC_CACHE, NO_STORE } = require('./_lib/cache');
 
 function newId() {
   return 'r_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -23,11 +24,12 @@ module.exports = async function handler(req, res) {
       WHERE active = TRUE
       ORDER BY sort_order ASC, created_at DESC
     `;
-    res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=120');
+    res.setHeader('Cache-Control', PUBLIC_CACHE);
     res.status(200).json({ reviews: rows });
     return;
   }
 
+  res.setHeader('Cache-Control', NO_STORE);
   if (!isAuthed(req)) {
     res.status(401).json({ error: 'লগইন প্রয়োজন।' });
     return;

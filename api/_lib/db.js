@@ -1,9 +1,23 @@
 const { sql } = require('@vercel/postgres');
 
 let schemaReady = false;
+// টেবিল বা শুরুর ডাটা বদলালে এই সংখ্যাটা বাড়াতে হবে, নইলে বদলটা চলবে না।
+const SCHEMA_VERSION = '1';
+
+// আগে প্রতিবার ফাংশন চালু হলেই ১৫টার মতো কোয়েরি চলত; এখন সব তৈরি থাকলে একটাতেই কাজ শেষ।
+async function schemaIsCurrent() {
+  try {
+    const { rows } = await sql`SELECT value FROM site_settings WHERE key = 'schema_version'`;
+    return rows.length > 0 && rows[0].value === SCHEMA_VERSION;
+  } catch (e) {
+    if (e && e.code === '42P01') return false; // টেবিলই নেই — নতুন ডাটাবেজ
+    throw e;
+  }
+}
 
 async function ensureSchema() {
   if (schemaReady) return;
+  if (await schemaIsCurrent()) { schemaReady = true; return; }
   await sql`
     CREATE TABLE IF NOT EXISTS products (
       id          TEXT PRIMARY KEY,
@@ -56,6 +70,10 @@ async function ensureSchema() {
   await sql`ALTER TABLE site_branches ADD COLUMN IF NOT EXISTS close_time TEXT;`;
   await seedDefaultProducts();
   await seedExtraProducts();
+  await sql`
+    INSERT INTO site_settings (key, value) VALUES ('schema_version', ${SCHEMA_VERSION})
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
+  `;
   schemaReady = true;
 }
 

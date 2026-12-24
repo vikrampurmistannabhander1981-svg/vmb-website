@@ -439,8 +439,8 @@
 
   function loadSettings() {
     settingsErr.textContent = '';
-    fetch('/api/settings')
-      .then(function (r) { return r.json(); })
+    fetch('/api/settings?all=1')
+      .then(function (r) { if (!r.ok) throw new Error('settings'); return r.json(); })
       .then(function (d) {
         var s = d.settings || {};
         Object.keys(SETTING_FIELDS).forEach(function (k) {
@@ -468,7 +468,7 @@
       .then(function (res) {
         saveSettingsBtn.disabled = false;
         if (!res.ok) { settingsErr.textContent = res.d.error || 'সেভ করা যায়নি।'; return; }
-        settingsOk.textContent = '✅ সেটিংস সেভ হয়েছে — সাইটে ১ মিনিটের মধ্যে দেখা যাবে।';
+        settingsOk.textContent = '✅ সেটিংস সেভ হয়েছে — সাইটে ১ ঘণ্টার মধ্যে দেখা যাবে।';
         setTimeout(function () { settingsOk.textContent = ''; }, 4000);
       })
       .catch(function () { saveSettingsBtn.disabled = false; settingsErr.textContent = 'নেটওয়ার্ক সমস্যা।'; });
