@@ -1,5 +1,9 @@
 (function () {
   var DEFAULT_PHONE = '01339410919';
+  // অর্ডারের WhatsApp নম্বর; অ্যাডমিনে অন্য নম্বর দিলে সেটাই ব্যবহার হয়
+  window.VMB_WA = '8801339410919';
+  function showWa() { document.querySelectorAll('.js-wa').forEach(function (a) { a.href = 'https://wa.me/' + window.VMB_WA; a.style.display = ''; }); }
+  showWa();
   var DEFAULT_EMAIL = 'vikrampurmistannabhander1981@gmail.com';
   var DEFAULT_ADDRESS = '১১৯, কলাবাগান, ঢাকা-১২০৫';
 
@@ -46,7 +50,8 @@
 
     // WhatsApp বাটন (গিফট/অর্ডার CTA) — নম্বর থাকলে তবেই দেখাবে
     if (s.whatsapp) {
-      document.querySelectorAll('.js-wa').forEach(function (a) { a.href = 'https://wa.me/' + s.whatsapp.replace(/[^\d]/g, ''); a.style.display = ''; });
+      window.VMB_WA = s.whatsapp.replace(/[^\d]/g, '').replace(/^0(?=1\d{9}$)/, '880');
+      showWa();
     }
 
     // সোশ্যাল আইকন (ফুটার) — লিংক থাকলে তবেই দেখাবে

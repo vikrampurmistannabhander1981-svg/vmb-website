@@ -3,10 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>সব ব্রাঞ্চ | বিক্রমপুর মিষ্টান্ন ভান্ডার</title>
-<meta name="description" content="ঢাকাজুড়ে বিক্রমপুর মিষ্টান্ন ভান্ডারের ৩৮টি ব্রাঞ্চের ঠিকানা ও ফোন নম্বর।">
+<title>৩৮টি ব্রাঞ্চের ঠিকানা ও ফোন | বিক্রমপুর মিষ্টান্ন ভান্ডার</title>
+<meta name="description" content="মিরপুর, ধানমন্ডি, মোহাম্মদপুর, ওয়ারী, মতিঝিলসহ ঢাকাজুড়ে বিক্রমপুর মিষ্টান্ন ভান্ডারের ৩৮টি ব্রাঞ্চের ঠিকানা ও ফোন নম্বর।">
+<link rel="canonical" href="https://www.vmb-bd.com/branches">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="বিক্রমপুর মিষ্টান্ন ভান্ডার">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:title" content="৩৮টি ব্রাঞ্চের ঠিকানা ও ফোন | বিক্রমপুর মিষ্টান্ন ভান্ডার">
+<meta property="og:description" content="মিরপুর, ধানমন্ডি, মোহাম্মদপুর, ওয়ারী, মতিঝিলসহ ঢাকাজুড়ে বিক্রমপুর মিষ্টান্ন ভান্ডারের ৩৮টি ব্রাঞ্চের ঠিকানা ও ফোন নম্বর।">
+<meta property="og:url" content="https://www.vmb-bd.com/branches">
+<meta property="og:image" content="https://www.vmb-bd.com/assets/img/storefront-day.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/order.css?v=1">
 </head>
 <body>
 
@@ -139,9 +149,10 @@
   <div class="footer-bottom"><div class="wrap"><span>Copyright © 2026 | All Right Reserved by Vikrampur Mistanna Bhander</span><span class="credit">System Design &amp; Development by <b data-setting="credit">Ahmed Imran Uddin</b></span></div></div>
 </footer>
 
-<script src="/assets/js/branches-data.js"></script>
+<script src="/assets/js/branches-data.js?v=2"></script>
 <script src="/assets/js/site.js"></script>
-<script src="/assets/js/site-data.js?v=4"></script>
+<script src="/assets/js/site-data.js?v=5"></script>
+<script src="/assets/js/offer.js?v=1"></script>
 <script>
   var listEl = document.getElementById('branchList');
   var countEl = document.getElementById('branchCount');
@@ -268,7 +279,8 @@
         '<div class="actions">' +
           (tel ? '<a class="call" href="tel:' + esc(tel) + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>কল করুন</span><small>' + esc(b.phone) + '</small></a>' : '') +
           '<a class="map" href="' + mapHref + '" target="_blank" rel="noopener" title="' + (userPos ? 'রাস্তা দেখুন' : 'মানচিত্রে দেখুন') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>' + (userPos ? 'রাস্তা' : 'ম্যাপ') + '</span></a>' +
-        '</div>';
+        '</div>' +
+        (b.pid ? '<div class="g-rev"><a href="https://search.google.com/local/reviews?placeid=' + b.pid + '" target="_blank" rel="noopener"><i aria-hidden="true">★</i> Google রিভিউ দেখুন</a><a href="https://search.google.com/local/writereview?placeid=' + b.pid + '" target="_blank" rel="noopener">রিভিউ দিন</a></div>' : '');
       listEl.appendChild(card);
     });
     countEl.textContent = list.length ? bn(list.length) + 'টি ব্রাঞ্চ' + (userPos ? ' — কাছের থেকে দূরের ক্রমে' : '') : '';
@@ -368,6 +380,19 @@
     buildChips();
     render(applyFilters());
   }).catch(function(){ /* fallback থেকে যাবে */ });
+</script>
+<script>
+  // Google-এর জন্য ব্রাঞ্চগুলোর তথ্য
+  (function(){
+    var ld = document.createElement('script'); ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': (window.VMB_BRANCHES || []).map(function(b){
+      var o = { '@type': 'Bakery', name: 'বিক্রমপুর মিষ্টান্ন ভান্ডার, ' + b.name, telephone: b.phone, image: 'https://www.vmb-bd.com/assets/img/storefront-day.jpg', url: 'https://www.vmb-bd.com/branches', parentOrganization: { '@id': 'https://www.vmb-bd.com/#shop' },
+        address: { '@type': 'PostalAddress', streetAddress: b.address, addressLocality: 'Dhaka', addressCountry: 'BD' } };
+      if (!b.approx) o.geo = { '@type': 'GeoCoordinates', latitude: b.lat, longitude: b.lng };
+      return o;
+    }) });
+    document.head.appendChild(ld);
+  })();
 </script>
 </body>
 </html>

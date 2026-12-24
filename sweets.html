@@ -3,10 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>মিষ্টির তালিকা | বিক্রমপুর মিষ্টান্ন ভান্ডার</title>
-<meta name="description" content="সন্দেশ, দই, লাড্ডু, চমচম, রসমালাই, জিলাপি — বিক্রমপুর মিষ্টান্ন ভান্ডারের মিষ্টির তালিকা ও দাম।">
+<title>মিষ্টির দাম ও তালিকা | বিক্রমপুর মিষ্টান্ন ভান্ডার</title>
+<meta name="description" content="রসমালাই, সন্দেশ, দই, লাড্ডু, চমচম, কালোজামসহ ১২৪টি আইটেমের দাম ও ছবি। পছন্দ করে WhatsApp-এ অর্ডার করুন।">
+<link rel="canonical" href="https://www.vmb-bd.com/sweets">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="বিক্রমপুর মিষ্টান্ন ভান্ডার">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:title" content="মিষ্টির দাম ও তালিকা | বিক্রমপুর মিষ্টান্ন ভান্ডার">
+<meta property="og:description" content="রসমালাই, সন্দেশ, দই, লাড্ডু, চমচম, কালোজামসহ ১২৪টি আইটেমের দাম ও ছবি। পছন্দ করে WhatsApp-এ অর্ডার করুন।">
+<meta property="og:url" content="https://www.vmb-bd.com/sweets">
+<meta property="og:image" content="https://www.vmb-bd.com/assets/img/spread.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/order.css?v=1">
 <style>
   .filter-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:40px;}
   .filter-chip{border:1px solid var(--line);background:var(--card);padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink);}
@@ -91,6 +101,7 @@
 
 <section class="section">
   <div class="wrap">
+    <div class="sweet-search"><input type="search" id="sweetSearch" placeholder="মিষ্টির নাম লিখুন, যেমন রসমালাই" aria-label="মিষ্টি খুঁজুন" autocomplete="off"></div>
     <div class="filter-row" id="filterRow">
       <button class="filter-chip active" data-cat="all">সব</button>
       <button class="filter-chip" data-cat="normal">সাধারণ মিষ্টি</button>
@@ -173,20 +184,29 @@
 </footer>
 
 <script src="/assets/js/site.js"></script>
-<script src="/assets/js/site-data.js?v=4"></script>
+<script src="/assets/js/site-data.js?v=5"></script>
+<script src="/assets/js/offer.js?v=1"></script>
 <script src="/assets/js/price-list.js?v=2"></script>
+<script src="/assets/js/sweet-info.js?v=1"></script>
+<script src="/assets/js/branches-data.js?v=2"></script>
+<script src="/assets/js/order.js?v=1"></script>
 <script>
   var CATS = [['normal','সাধারণ মিষ্টি'],['doi','দই'],['special','স্পেশাল মিষ্টি'],['laddu','লাড্ডু'],['dry','শুকনো আইটেম'],['sondesh','সন্দেশ'],['other','নোনতা ও অন্যান্য']];
 
   function applyFilter(cat){
     var visibleCount = 0;
+    var q = document.getElementById('sweetSearch').value;
+    document.querySelectorAll('.price-group li').forEach(function(li){ li.style.display = VMB_matches(li.getAttribute('data-name'), q) ? '' : 'none'; });
     document.querySelectorAll('.sweet-card, .price-group').forEach(function(el){
       var show = (cat === 'all' || el.getAttribute('data-cat') === cat);
+      if (show && q) show = el.classList.contains('sweet-card') ? VMB_matches(el.querySelector('h3').textContent, q) : !!el.querySelector('li:not([style*="none"])');
       el.style.display = show ? '' : 'none';
       if (show) visibleCount++;
     });
     document.getElementById('priceList').style.display = document.querySelector('.price-group:not([style*="none"])') ? '' : 'none';
-    document.getElementById('emptyNote').style.display = visibleCount === 0 ? 'block' : 'none';
+    var note = document.getElementById('emptyNote');
+    note.style.display = visibleCount === 0 ? 'block' : 'none';
+    if (visibleCount === 0) note.firstChild.nodeValue = q ? 'এই নামে কিছু পাওয়া যায়নি। অন্য বানানে লিখে দেখুন বা কল করুন: ' : 'এই ক্যাটাগরিতে শীঘ্রই নতুন মিষ্টি যুক্ত হবে। বিস্তারিত জানতে কল করুন: ';
     // কোনো কার্ড না থাকলে খালি গ্রিডের ফাঁকা জায়গা থাকবে না
     var hasCard = Array.prototype.some.call(document.querySelectorAll('.sweet-card'), function(c){ return c.style.display !== 'none'; });
     document.getElementById('sweetGrid').style.display = (hasCard || visibleCount === 0) ? '' : 'none';
@@ -199,6 +219,11 @@
       applyFilter(chip.getAttribute('data-cat'));
     });
   });
+  // নাম লিখলে সব ক্যাটাগরিতে খোঁজে
+  document.getElementById('sweetSearch').addEventListener('input', function(){
+    if (this.value.trim()) document.querySelectorAll('.filter-chip').forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-cat') === 'all'); });
+    refilter();
+  });
   function refilter(){ var act = document.querySelector('.filter-chip.active'); applyFilter(act ? act.getAttribute('data-cat') : 'all'); }
 
   function hasPrice(p){ return p.price != null && p.price !== ''; }
@@ -210,7 +235,7 @@
       var rows = items.filter(function(p){ return (p.category || 'normal') === c[0]; });
       if (!rows.length) return '';
       return '<div class="price-group" data-cat="' + c[0] + '"><h3>' + c[1] + '</h3><ul>' + rows.map(function(p){
-        return '<li><span class="name">' + escapeHtml(p.title) + '</span><span class="amt">' + (hasPrice(p) ? priceText(p) : '') + '</span></li>';
+        return '<li data-name="' + escapeAttr(p.title) + '"><span class="name">' + escapeHtml(p.title) + '</span><span class="amt">' + (hasPrice(p) ? priceText(p) : '') + '</span>' + VMB_orderCtl(p).replace('class="add-row"', '') + '</li>';
       }).join('') + '</ul></div>';
     }).join('');
   }
@@ -237,11 +262,17 @@
           (p.subtitle ? '<div class="tag">' + escapeHtml(p.subtitle) + '</div>' : '') +
           '<h3>' + escapeHtml(p.title) + '</h3>' +
           (hasPrice(p) ? '<div class="price">' + priceText(p) + '</div>' : '') +
+          VMB_orderCtl(p) +
         '</div>';
+      var pic = card.querySelector('.imgwrap');
+      pic.setAttribute('role', 'button'); pic.tabIndex = 0; pic.setAttribute('aria-label', p.title + ' সম্পর্কে জানুন');
+      pic.addEventListener('click', function(){ VMB_openInfo(p, photoOf(p)); });
+      pic.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); VMB_openInfo(p, photoOf(p)); } });
       grid.insertBefore(card, emptyNote);
     });
     // নকল ছবির আইটেমে দাম না থাকলে তালিকাতেও নয়
     renderPriceList(items.filter(function(p){ return !photoOf(p) && (hasPrice(p) || !p.image_url); }));
+    VMB_setItems(items);
     refilter();
   }
 
