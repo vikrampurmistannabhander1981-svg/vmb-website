@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>মিষ্টির তালিকা | বিক্রমপুর মিষ্টান্ন ভান্ডার</title>
-<meta name="description" content="কাঁচাগোল্লা, ক্ষীরসা, জিলাপি, সন্দেশ, চমচম, লাড্ডু — বিক্রমপুর মিষ্টান্ন ভান্ডারের সিগনেচার মিষ্টির তালিকা।">
+<meta name="description" content="সন্দেশ, দই, লাড্ডু, চমচম, রসমালাই, জিলাপি — বিক্রমপুর মিষ্টান্ন ভান্ডারের মিষ্টির তালিকা ও দাম।">
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="stylesheet" href="/assets/css/site.css">
 <style>
@@ -12,7 +12,7 @@
   .filter-chip{border:1px solid var(--line);background:var(--card);padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink);}
   .filter-chip.active{background:var(--navy);border-color:var(--navy);color:#fff;}
   .empty-note{grid-column:1/-1;text-align:center;color:var(--muted);font-size:14px;padding:20px 0;display:none;}
-  .price-list{margin-top:56px;}
+  .sweet-grid:not([style*="none"]) + .price-list{margin-top:56px;}
   .price-list h2{text-align:center;color:var(--navy);margin:0 0 6px;}
   .price-list .note{text-align:center;color:var(--muted);font-size:14px;margin:0 0 28px;}
   .price-group{margin-bottom:32px;}
@@ -77,57 +77,12 @@
     </div>
 
     <div class="sweet-grid fade-group" id="sweetGrid">
-      <div class="sweet-card" data-cat="normal">
-        <div class="imgwrap"><img src="/assets/img/kanchagolla.jpg" alt="কাঁচাগোল্লা"></div>
-        <div class="body">
-          <div class="tag">নারকেল মিষ্টি</div>
-          <h3>কাঁচাগোল্লা</h3>
-          <p>খাঁটি ছানা আর নারকেল দিয়ে তৈরি নরম, রসালো কাঁচাগোল্লা — বিক্রমপুরের ঐতিহ্যবাহী পদ্ধতিতে তৈরি।</p>
-          <a class="link" href="tel:01775525296">অর্ডারের জন্য কল করুন →</a>
-        </div>
-      </div>
-      <div class="sweet-card" data-cat="special">
-        <div class="imgwrap"><img src="/assets/img/khirsha.jpg" alt="ক্ষীরসা"></div>
-        <div class="body">
-          <div class="tag">ঐতিহ্যবাহী</div>
-          <h3>ক্ষীরসা</h3>
-          <p>মাটির পাত্রে ধীরে জ্বাল দেওয়া ঘন দুধের বিক্রমপুরের বিখ্যাত ক্ষীরসা — খাঁটি স্বাদের প্রতিচ্ছবি।</p>
-          <a class="link" href="tel:01775525296">অর্ডারের জন্য কল করুন →</a>
-        </div>
-      </div>
-      <div class="sweet-card" data-cat="special">
-        <div class="imgwrap"><img src="/assets/img/jilapi.jpg" alt="জিলাপি"></div>
-        <div class="body">
-          <div class="tag">গরম-গরম</div>
-          <h3>জিলাপি</h3>
-          <p>কুড়মুড়ে আর রসে ভেজা, প্রতিদিন তাজা ভাজা জিলাপি — বিকেলের নাস্তায় ভরসার সঙ্গী।</p>
-          <a class="link" href="tel:01775525296">অর্ডারের জন্য কল করুন →</a>
-        </div>
-      </div>
       <div class="sweet-card" data-cat="sondesh">
         <div class="imgwrap"><img src="/assets/img/sondesh.jpg" alt="সন্দেশ"></div>
         <div class="body">
           <div class="tag">সিগনেচার</div>
           <h3>সন্দেশ</h3>
           <p>ছাঁচে গড়া নিখুঁত ছানার সন্দেশ, একাধিক রঙ ও স্বাদে — উৎসব-অনুষ্ঠানের প্রথম পছন্দ।</p>
-          <a class="link" href="tel:01775525296">অর্ডারের জন্য কল করুন →</a>
-        </div>
-      </div>
-      <div class="sweet-card" data-cat="normal">
-        <div class="imgwrap"><img src="/assets/img/chomchom.jpg" alt="চমচম"></div>
-        <div class="body">
-          <div class="tag">ক্লাসিক</div>
-          <h3>চমচম</h3>
-          <p>পেস্তা-বাদাম দেওয়া নরম ছানার চমচম, খাঁটি স্বাদে ভরপুর — বাঙালির চিরচেনা প্রিয় মিষ্টি।</p>
-          <a class="link" href="tel:01775525296">অর্ডারের জন্য কল করুন →</a>
-        </div>
-      </div>
-      <div class="sweet-card" data-cat="laddu">
-        <div class="imgwrap"><img src="/assets/img/laddu.jpg" alt="লাড্ডু"></div>
-        <div class="body">
-          <div class="tag">উৎসব স্পেশাল</div>
-          <h3>লাড্ডু</h3>
-          <p>বেসন আর খাঁটি ঘি দিয়ে তৈরি ঝুরঝুরে, সুগন্ধি লাড্ডু — উপহার দেওয়ার জন্য আদর্শ।</p>
           <a class="link" href="tel:01775525296">অর্ডারের জন্য কল করুন →</a>
         </div>
       </div>
@@ -194,7 +149,7 @@
 </footer>
 
 <script src="/assets/js/site.js"></script>
-<script src="/assets/js/site-data.js?v=2"></script>
+<script src="/assets/js/site-data.js?v=3"></script>
 <script src="/assets/js/price-list.js?v=1"></script>
 <script>
   var CATS = [['normal','সাধারণ মিষ্টি'],['doi','দই'],['special','স্পেশাল মিষ্টি'],['laddu','লাড্ডু'],['dry','শুকনো আইটেম'],['sondesh','সন্দেশ'],['other','নোনতা ও অন্যান্য']];
@@ -208,6 +163,9 @@
     });
     document.getElementById('priceList').style.display = document.querySelector('.price-group:not([style*="none"])') ? '' : 'none';
     document.getElementById('emptyNote').style.display = visibleCount === 0 ? 'block' : 'none';
+    // কোনো কার্ড না থাকলে খালি গ্রিডের ফাঁকা জায়গা থাকবে না
+    var hasCard = Array.prototype.some.call(document.querySelectorAll('.sweet-card'), function(c){ return c.style.display !== 'none'; });
+    document.getElementById('sweetGrid').style.display = (hasCard || visibleCount === 0) ? '' : 'none';
   }
 
   document.querySelectorAll('.filter-chip').forEach(function(chip){
@@ -233,20 +191,9 @@
     }).join('');
   }
 
-  // ডাটাবেজ না চললে: উপরের ডিফল্ট কার্ড + সাথে দেওয়া মূল্য তালিকা
-  (function(){
-    var left = (window.VMB_PRICE_LIST || []).slice();
-    document.querySelectorAll('#sweetGrid .sweet-card').forEach(function(card){
-      var title = card.querySelector('h3').textContent.trim();
-      left = left.filter(function(p){
-        if (p.title !== title) return true;
-        card.querySelector('.link').insertAdjacentHTML('beforebegin', '<div class="price">' + priceText(p) + '</div>');
-        return false;
-      });
-    });
-    renderPriceList(left);
-    refilter();
-  })();
+  // ডাটাবেজ না চললে সাথে দেওয়া মূল্য তালিকা
+  renderPriceList(window.VMB_PRICE_LIST || []);
+  refilter();
 
   // ডাটাবেজ চললে সেখানকার তালিকাই আসল (অ্যাডমিন প্যানেল থেকে বদলানো যায়)
   fetch('/api/products').then(function(r){ return r.ok ? r.json() : null; }).then(function(data){
@@ -254,7 +201,9 @@
     var grid = document.getElementById('sweetGrid');
     var emptyNote = document.getElementById('emptyNote');
     grid.querySelectorAll('.sweet-card').forEach(function(c){ c.remove(); });
-    data.products.filter(function(p){ return p.image_url; }).forEach(function(p){
+    // নকল ছবির মিষ্টি (site-data.js-এ তালিকা) কার্ডে নয়, দাম থাকলে মূল্য তালিকায় যায়
+    var hasFakePic = window.VMB_hasFakePic;
+    data.products.filter(function(p){ return p.image_url && !hasFakePic(p); }).forEach(function(p){
       var card = document.createElement('div');
       // fade-group এর observer পেজ লোডের সময়ই সেট হয়ে যায়, তাই পরে যোগ হওয়া কার্ড সরাসরি দৃশ্যমান রাখতে হয়
       card.className = 'sweet-card in-view';
@@ -269,7 +218,7 @@
         '</div>';
       grid.insertBefore(card, emptyNote);
     });
-    renderPriceList(data.products.filter(function(p){ return !p.image_url; }));
+    renderPriceList(data.products.filter(function(p){ return hasFakePic(p) ? hasPrice(p) : !p.image_url; }));
     refilter();
   }).catch(function(){ /* fallback থেকে যাবে */ });
 

@@ -80,12 +80,18 @@
     nodes.forEach(function (node) { node.nodeValue = node.nodeValue.split('৩৮টি').join(total); });
   }).catch(function () {});
 
+  // শুরুর যে মিষ্টিগুলোর ছবি দোকানের আসল ছবি নয়, সেগুলোর কার্ড কোনো পেজে দেখানো হয় না (মালিকের অনুরোধ, ২৪/১২/২০২৬)।
+  // অ্যাডমিন থেকে আসল ছবি তুললে (image_url বদলালে) আবার কার্ডে আসে।
+  var FAKE_PICS = ['kanchagolla', 'khirsha', 'jilapi', 'chomchom', 'laddu'].map(function (n) { return '/assets/img/' + n + '.jpg'; });
+  window.VMB_hasFakePic = function (p) { return FAKE_PICS.indexOf(p.image_url) !== -1; };
+
   // ---- হোমপেজ: ফিচার্ড মিষ্টি ----
   var sig = document.getElementById('signatureGrid');
   if (sig) {
     fetch('/api/products?featured=1').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (!d || !d.products || !d.products.length) return;
-      sig.innerHTML = d.products.slice(0, 6).map(function (p) {
+      var items = ((d && d.products) || []).filter(function (p) { return !window.VMB_hasFakePic(p); });
+      if (!items.length) return;
+      sig.innerHTML = items.slice(0, 6).map(function (p) {
         return '<div class="sweet-card in-view">' +
           (p.image_url ? '<div class="imgwrap"><img src="' + esc(p.image_url) + '" alt="' + esc(p.title) + '"></div>' : '<div class="noimg">' + esc(p.title) + '</div>') +
           '<div class="body">' +
