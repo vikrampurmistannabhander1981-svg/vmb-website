@@ -57,11 +57,17 @@
     ]]
   ];
 
+  // যেগুলোর দোকানে তোলা আসল ছবি আছে (QR ক্যাটালগ থেকে): আইডির নম্বর, ফাইল assets/img/sweets/pl_NNN.jpg
+  var PHOTOS = [1, 2, 3, 6, 7, 11, 12, 13, 20, 21, 23, 25, 26, 31, 34, 35, 37, 38, 41, 43, 44, 45, 46, 47, 51,
+    52, 53, 58, 59, 61, 62, 65, 67, 68, 69, 70, 75, 76, 83, 86, 87, 89, 90, 91, 93, 94, 98, 102,
+    103, 122];
+
   var list = [];
   GROUPS.forEach(function (g) {
     g[1].forEach(function (it) {
       var n = list.length + 1;
-      list.push({ id: 'pl_' + ('00' + n).slice(-3), title: it[0], category: g[0], price: it[1], unit: it[2] || 'কেজি', sort_order: 100 + n });
+      var id = 'pl_' + ('00' + n).slice(-3);
+      list.push({ id: id, photo: PHOTOS.indexOf(n) !== -1 ? '/assets/img/sweets/' + id + '.jpg' : '', title: it[0], category: g[0], price: it[1], unit: it[2] || 'কেজি', sort_order: 100 + n });
     });
   });
 

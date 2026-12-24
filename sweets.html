@@ -12,6 +12,20 @@
   .filter-chip{border:1px solid var(--line);background:var(--card);padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink);}
   .filter-chip.active{background:var(--navy);border-color:var(--navy);color:#fff;}
   .empty-note{grid-column:1/-1;text-align:center;color:var(--muted);font-size:14px;padding:20px 0;display:none;}
+  /* অনেক কার্ড, তাই ছোট আকারে: কম্পিউটারে ৪টা, ফোনে ২টা পাশাপাশি */
+  #sweetGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
+  #sweetGrid .sweet-card img{height:200px;display:block;}
+  #sweetGrid .body{padding:14px 16px 16px;}
+  #sweetGrid h3{font-size:17px;}
+  #sweetGrid .price{margin:6px 0 0;}
+  @media(max-width:1000px){#sweetGrid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(max-width:700px){
+    #sweetGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    #sweetGrid .sweet-card img{height:140px;}
+    #sweetGrid .body{padding:10px 12px 12px;}
+    #sweetGrid h3{font-size:15.5px;}
+    #sweetGrid .price{font-size:17px;}
+  }
   .sweet-grid:not([style*="none"]) + .price-list{margin-top:56px;}
   .price-list h2{text-align:center;color:var(--navy);margin:0 0 6px;}
   .price-list .note{text-align:center;color:var(--muted);font-size:14px;margin:0 0 28px;}
@@ -82,15 +96,13 @@
         <div class="body">
           <div class="tag">সিগনেচার</div>
           <h3>সন্দেশ</h3>
-          <p>ছাঁচে গড়া নিখুঁত ছানার সন্দেশ, একাধিক রঙ ও স্বাদে — উৎসব-অনুষ্ঠানের প্রথম পছন্দ।</p>
-          <a class="link" href="tel:01775525296">অর্ডারের জন্য কল করুন →</a>
         </div>
       </div>
       <p class="empty-note" id="emptyNote">এই ক্যাটাগরিতে শীঘ্রই নতুন মিষ্টি যুক্ত হবে। বিস্তারিত জানতে কল করুন: <a href="tel:01775525296" style="color:var(--navy);font-weight:700;">০১৭৭৫৫২৫২৯৬</a></p>
     </div>
 
     <div class="price-list" id="priceList">
-      <h2 class="disp">মূল্য তালিকা</h2>
+      <h2 class="disp">আরও আইটেমের দাম</h2>
       <p class="note">ব্রাঞ্চভেদে দাম ও স্টক ভিন্ন হতে পারে।</p>
       <div id="priceGroups"></div>
     </div>
@@ -150,7 +162,7 @@
 
 <script src="/assets/js/site.js"></script>
 <script src="/assets/js/site-data.js?v=3"></script>
-<script src="/assets/js/price-list.js?v=1"></script>
+<script src="/assets/js/price-list.js?v=2"></script>
 <script>
   var CATS = [['normal','সাধারণ মিষ্টি'],['doi','দই'],['special','স্পেশাল মিষ্টি'],['laddu','লাড্ডু'],['dry','শুকনো আইটেম'],['sondesh','সন্দেশ'],['other','নোনতা ও অন্যান্য']];
 
@@ -191,35 +203,44 @@
     }).join('');
   }
 
-  // ডাটাবেজ না চললে সাথে দেওয়া মূল্য তালিকা
-  renderPriceList(window.VMB_PRICE_LIST || []);
-  refilter();
+  // আসল ছবি: অ্যাডমিন থেকে তোলা ছবি আগে, না থাকলে মূল্য তালিকার সাথে দেওয়া দোকানের ছবি (নাম মিলিয়ে)
+  var PHOTO = {};
+  (window.VMB_PRICE_LIST || []).forEach(function(p){ if (p.photo) PHOTO[p.title.replace(/\s+/g, '')] = p.photo; });
+  function photoOf(p){
+    if (p.image_url && !window.VMB_hasFakePic(p)) return p.image_url;
+    return PHOTO[String(p.title || '').replace(/\s+/g, '')] || '';
+  }
 
-  // ডাটাবেজ চললে সেখানকার তালিকাই আসল (অ্যাডমিন প্যানেল থেকে বদলানো যায়)
-  fetch('/api/products').then(function(r){ return r.ok ? r.json() : null; }).then(function(data){
-    if (!data || !data.products || !data.products.length) return;
+  // ছবি থাকলে কার্ড, না থাকলে নিচের মূল্য তালিকা
+  function render(items){
     var grid = document.getElementById('sweetGrid');
     var emptyNote = document.getElementById('emptyNote');
-    grid.querySelectorAll('.sweet-card').forEach(function(c){ c.remove(); });
-    // নকল ছবির মিষ্টি (site-data.js-এ তালিকা) কার্ডে নয়, দাম থাকলে মূল্য তালিকায় যায়
-    var hasFakePic = window.VMB_hasFakePic;
-    data.products.filter(function(p){ return p.image_url && !hasFakePic(p); }).forEach(function(p){
+    items.filter(photoOf).forEach(function(p){
       var card = document.createElement('div');
       // fade-group এর observer পেজ লোডের সময়ই সেট হয়ে যায়, তাই পরে যোগ হওয়া কার্ড সরাসরি দৃশ্যমান রাখতে হয়
       card.className = 'sweet-card in-view';
       card.setAttribute('data-cat', p.category || 'normal');
-      card.innerHTML = '<div class="imgwrap"><img loading="lazy" src="' + escapeAttr(p.image_url) + '" alt="' + escapeAttr(p.title) + '"></div>' +
+      card.innerHTML = '<div class="imgwrap"><img loading="lazy" src="' + escapeAttr(photoOf(p)) + '" alt="' + escapeAttr(p.title) + '"></div>' +
         '<div class="body">' +
           (p.subtitle ? '<div class="tag">' + escapeHtml(p.subtitle) + '</div>' : '') +
           '<h3>' + escapeHtml(p.title) + '</h3>' +
-          (p.description ? '<p>' + escapeHtml(p.description) + '</p>' : '') +
           (hasPrice(p) ? '<div class="price">' + priceText(p) + '</div>' : '') +
-          '<a class="link" href="tel:01775525296">অর্ডারের জন্য কল করুন →</a>' +
         '</div>';
       grid.insertBefore(card, emptyNote);
     });
-    renderPriceList(data.products.filter(function(p){ return hasFakePic(p) ? hasPrice(p) : !p.image_url; }));
+    // নকল ছবির আইটেমে দাম না থাকলে তালিকাতেও নয়
+    renderPriceList(items.filter(function(p){ return !photoOf(p) && (hasPrice(p) || !p.image_url); }));
     refilter();
+  }
+
+  // ডাটাবেজ না চললে সাথে দেওয়া মূল্য তালিকা
+  render(window.VMB_PRICE_LIST || []);
+
+  // ডাটাবেজ চললে সেখানকার তালিকাই আসল (অ্যাডমিন প্যানেল থেকে বদলানো যায়)
+  fetch('/api/products').then(function(r){ return r.ok ? r.json() : null; }).then(function(data){
+    if (!data || !data.products || !data.products.length) return;
+    document.querySelectorAll('#sweetGrid .sweet-card').forEach(function(c){ c.remove(); });
+    render(data.products);
   }).catch(function(){ /* fallback থেকে যাবে */ });
 
   // হোমের ক্যাটাগরি কার্ড থেকে ?cat=... নিয়ে এলে সেই ফিল্টারটা আগে থেকেই বাছা থাকবে
