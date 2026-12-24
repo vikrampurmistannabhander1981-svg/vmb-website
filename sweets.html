@@ -14,14 +14,26 @@
   .empty-note{grid-column:1/-1;text-align:center;color:var(--muted);font-size:14px;padding:20px 0;display:none;}
   /* অনেক কার্ড, তাই ছোট আকারে: কম্পিউটারে ৪টা, ফোনে ২টা পাশাপাশি */
   #sweetGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
-  #sweetGrid .sweet-card img{height:200px;display:block;}
+  /* দোকানের আসল ছবি গোল থালার সাজে, ক্যাটাগরি ধরে পেছনের রং */
+  #sweetGrid .imgwrap{--a:#FBE3C0;--b:#E9A94F;position:relative;display:flex;align-items:center;justify-content:center;height:230px;background:radial-gradient(circle at 50% 42%,#fff8 0,#fff0 62%),linear-gradient(160deg,var(--a),var(--b));}
+  #sweetGrid .imgwrap::before{content:'';position:absolute;left:50%;top:50%;width:204px;height:204px;transform:translate(-50%,-50%);border:1.5px dashed rgba(255,255,255,.75);border-radius:50%;}
+  #sweetGrid .sweet-card img{position:relative;display:block;width:176px;height:176px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 4px #C8963A,0 12px 22px rgba(60,20,10,.32);}
+  #sweetGrid [data-cat="doi"] .imgwrap{--a:#DCEBF7;--b:#7FB0D8;}
+  #sweetGrid [data-cat="special"] .imgwrap{--a:#F9DADF;--b:#D9707F;}
+  #sweetGrid [data-cat="laddu"] .imgwrap{--a:#FFE9A8;--b:#EDB02E;}
+  #sweetGrid [data-cat="dry"] .imgwrap{--a:#EBDDF3;--b:#A987C4;}
+  #sweetGrid [data-cat="sondesh"] .imgwrap{--a:#D9F0E3;--b:#6DB795;}
+  #sweetGrid [data-cat="other"] .imgwrap{--a:#F2E2D0;--b:#C39468;}
+  #sweetGrid .body{text-align:center;}
   #sweetGrid .body{padding:14px 16px 16px;}
   #sweetGrid h3{font-size:17px;}
   #sweetGrid .price{margin:6px 0 0;}
   @media(max-width:1000px){#sweetGrid{grid-template-columns:repeat(3,minmax(0,1fr));}}
   @media(max-width:700px){
     #sweetGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-    #sweetGrid .sweet-card img{height:140px;}
+    #sweetGrid .imgwrap{height:158px;}
+    #sweetGrid .imgwrap::before{width:138px;height:138px;}
+    #sweetGrid .sweet-card img{width:116px;height:116px;border-width:3px;box-shadow:0 0 0 3px #C8963A,0 8px 16px rgba(60,20,10,.3);}
     #sweetGrid .body{padding:10px 12px 12px;}
     #sweetGrid h3{font-size:15.5px;}
     #sweetGrid .price{font-size:17px;}
